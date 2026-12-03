@@ -1,0 +1,291 @@
+:root {
+  --marfim: #FFFFF0;
+  --papel: #F7F3E8;
+  --verde-salvia: #9DC183;
+  --rosa-flamingo: #FC8EAC;
+  --texto: #3D3226;
+}
+
+body.dark {
+  --marfim: #1e1a16;
+  --papel: #26211c;
+  --verde-salvia: #4a6b4d;
+  --rosa-flamingo: #a8607a;
+  --texto: #ede6d8;
+}
+
+body {
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+  margin: 0;
+  font-family: 'Work Sans', sans-serif;
+  background-color: var(--marfim);
+  color: var(--texto);
+  transition: background-color 0.3s, color 0.3s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.topbar {
+  background-color: var(--verde-salvia);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.container {
+  display: flex;
+}
+
+.sidebar {
+  background-color: var(--rosa-flamingo);
+  width: 200px;
+  padding: 15px;
+  min-height: calc(100vh - 60px);
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.conteudo {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Responsivo: em telas pequenas, sidebar vira topo */
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: auto;
+    min-height: auto;
+  }
+}
+.login-container {
+  max-width: 300px;
+  margin: 100px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+
+.login-container input {
+  padding: 8px;
+}
+
+.erro {
+  color: red;
+  font-size: 14px;
+}
+
+.nova-tarefa {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.nova-tarefa input {
+  padding: 8px;
+  flex: 1;
+}
+
+#listaTarefas {
+  list-style: none;
+  padding: 0;
+}
+
+.tarefa-item {
+  background-color: var(--papel);
+  border: 2px solid var(--texto);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+body.dark .tarefa-item {
+  background-color: #2a2a2a;
+  border-color: #444;
+}
+
+.tarefa-linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.riscado {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.btnExcluir {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.calendario {
+  display: grid;
+  gap: 2px;
+  background-color: #ddd;
+}
+
+.celula {
+  background-color: white;
+  padding: 8px;
+  font-size: 13px;
+  min-height: 40px;
+}
+
+.cabecalho {
+  font-weight: bold;
+  text-align: center;
+  background-color: var(--rosa-flamingo);
+}
+
+.hora-label {
+  font-weight: bold;
+  text-align: center;
+}
+
+.slot {
+  cursor: pointer;
+}
+
+.slot:hover {
+  background-color: #f0f0f0;
+}
+
+.evento {
+  padding: 4px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #2b2b2b;
+}
+
+body.dark .celula {
+  background-color: #2a2a2a;
+}
+
+.sidebar li.ativo {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.cronometro-box {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: var(--marfim);
+  border: 2px solid var(--verde-salvia);
+  border-radius: 16px;
+}
+
+body.dark .cronometro-box {
+  background-color: #333;
+}
+
+.cronometro-box button {
+  margin-right: 6px;
+  margin-top: 6px;
+}
+
+.linha-relatorio {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  background-color: white;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+body.dark .linha-relatorio {
+  background-color: #2a2a2a;
+}
+
+h1, h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+}
+
+.conteudo h2 {
+  display: inline-block;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.conteudo h2::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 2px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M0 5 Q 10 0, 20 5 T 40 5 T 60 5 T 80 5 T 100 5' fill='none' stroke='%239DC183' stroke-width='3'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 40px 8px;
+}
+
+.bento-resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.bento-bloco {
+  padding: 20px;
+  border: 2px solid var(--texto);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bento-bloco {
+  border-radius: 16px;
+}
+
+.bento-verde { background-color: var(--verde-salvia); }
+.bento-rosa { background-color: var(--rosa-flamingo); }
+.bento-papel { background-color: var(--papel); }
+
+.bento-numero {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.bento-label {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .bento-resumo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.subtarefa-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subtarefa-linha .btnExcluirSubtarefa {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciador de Tarefas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  
+  <div id="telaCarregando" style="display: flex; justify-content: center; align-items: center; height: 100vh; font-size: 20px;">
+    Carregando...
+  </div>
+
+  
+  <div id="telaLogin" class="login-container" style="display: none;">
+    <h2>Entrar no Gerenciador de Tarefas</h2>
+    <input type="email" id="loginEmail" placeholder="E-mail">
+
+    <input type="password" id="loginSenha" placeholder="Senha">
+    <button id="btnLogin">Entrar</button>
+    <button id="btnCadastro">Criar conta</button>
+    <p id="loginErro" class="erro"></p>
+  </div>
+
+ 
+  <div id="app" style="display: none;">
+    <header class="topbar">
+      <h1>Gerenciador de Tarefas</h1>
+      <div>
+        <button id="btnTema">🌙</button>
+        <button id="btnLogout">Sair</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <nav class="sidebar">
+        <ul>
+          <li id="navTarefas" class="ativo">📋 Tarefas</li>
+          <li id="navCalendario">📅 Calendário</li>
+          <li id="navRelatorio">📊 Relatório</li>
+        </ul>
+      </nav>
+
+      <main class="conteudo">
+        <!-- Seção de Tarefas -->
+        <section id="secaoTarefas">
+          <h2>Minhas Tarefas</h2>
+
+          <div class="bento-resumo">
+            <div class="bento-bloco bento-verde">
+              <span class="bento-numero" id="resumoPendentes">0</span>
+              <span class="bento-label">tarefas pendentes</span>
+            </div>
+            <div class="bento-bloco bento-rosa">
+              <span class="bento-numero" id="resumoTempoHoje">00:00:00</span>
+              <span class="bento-label">tempo focado hoje</span>
+            </div>
+            <div class="bento-bloco bento-papel">
+              <span class="bento-numero" id="resumoConcluidas">0</span>
+              <span class="bento-label">tarefas concluídas</span>
+            </div>
+          </div>
+
+          <div class="nova-tarefa">
+            <input type="text" id="inputTitulo" placeholder="Título da tarefa">
+            <input type="text" id="inputDescricao" placeholder="Descrição">
+            <button id="btnAddTarefa">Adicionar tarefa</button>
+          </div>
+
+          <ul id="listaTarefas"></ul>
+        </section>
+
+        <!-- Seção de Calendário -->
+        <section id="secaoCalendario" style="display: none;">
+          <h2>Rotina Semanal</h2>
+          <div class="calendario" id="calendarioGrid"></div>
+        </section>
+
+        <!-- Seção de Relatório -->
+        <section id="secaoRelatorio" style="display: none;">
+          <h2>Relatório Semanal</h2>
+          <p id="periodoRelatorio"></p>
+          <div id="listaRelatorio"></div>
+          <p><strong>Total da semana: <span id="totalSemana">00:00:00</span></strong></p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/cronometro.js"></script>
+  <script type="module" src="js/tarefas.js"></script>
+  <script type="module" src="js/calendario.js"></script>
+  <script type="module" src="js/relatorio.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script src="js/navegacao.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
